@@ -3,28 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mxthe - Portfolyo</title>
+    <title>Mxthel - Portfolyo</title>
     <style>
         body {
-            background-color: #0b0f19;
+            background-color: #05050a;
             color: #ffffff;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            text-align: center;
-            padding: 50px 20px;
             margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
         }
+
+        /* Arka plan dijital kod yağmuru için tuval (canvas) */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Yazıların arkasında kalması için */
+            opacity: 0.25; /* Çok parlayıp yazıları engellemesin diye hafif şeffaflık */
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
         h1 {
             color: #00ffff;
             font-size: 3rem;
             text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+            margin-bottom: 10px;
         }
+
         p {
             color: #cbd5e1;
             font-size: 1.1rem;
             max-width: 600px;
-            margin: 20px auto;
+            margin: 10px auto;
             line-height: 1.6;
         }
+
         .btn {
             display: inline-block;
             margin-top: 30px;
@@ -36,6 +63,7 @@
             font-weight: bold;
             transition: 0.3s;
         }
+
         .btn:hover {
             background-color: #00ffff;
             color: #0b0f19;
@@ -45,11 +73,57 @@
 </head>
 <body>
 
-    <h1>MXTHE</h1>
-    <p>Siber Güvenlik Uzmanı & Yazılım Geliştirici</p>
-    <p>Merhaba! Teknolojiyi keşfetmeyi, projeler geliştirmeyi ve kod yazmayı seviyorum.</p>
-    
-    <a href="#" class="btn">Keşfet</a>
+    <!-- Arka plan animasyonunu üretecek alan -->
+    <canvas id="matrix"></canvas>
+
+    <div class="content">
+        <h1>MXTHEL</h1>
+        <p>Siber Güvenlik Uzmanı & Yazılım Geliştirici</p>
+        <p>Merhaba! Teknolojiyi keşfetmeyi ve projeler geliştirmeyi seviyorum.</p>
+        <a href="#" class="btn">Keşfet</a>
+    </div>
+
+    <script>
+        // Matrix Dijital Yağmur Efekti Kodları
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const numbers = '01';
+        const fontSize = 16;
+        let columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 5, 10, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff66'; // Siber yeşil renk
+            ctx.font = fontSize + 'mspace, monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = numbers.charAt(Math.floor(Math.random() * numbers.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+    </script>
 
 </body>
 </html>
